@@ -1,5 +1,6 @@
-### Table of Contents
-* [Arguments](#Arguments)
+## Table of Contents
+* [Overview](#Overview)
+* [Multiplexing](#Multiplexing)
 * [Directory](#Directory)
 * [References](#References)
 * [Rawdata](#Rawdata)
@@ -10,29 +11,35 @@
 
 To run the bioinformatics pipeline, a config file of the file paths and parameters are required:
 
-### Arguments 
-
-Below are used to specify what parts of the pipeline to run:
-
--  `export MULTIPEXING=<TRUE><FALSE>` to specify if de-multiplexing is required
-    - `TRUE` if more than one sample was sequenced on one flow cell
-    - `FALSE` if only one sample sequenced on one flow cell or de-multiplexing has already been performed
-
-- `export SEQUENCING=<targeted><whole>` to specify which tool to use for de-multiplexing if `MULTIPLEXING=TRUE`
-  - `targeted`: a panel genes were enriched for sequencing, run *porechop*
-  - `whole`: whole transcriptome profiling, run *pychopper*  
-
-<br>
+### Overview
 
 ```
 export NAME=AllBDRTargeted  # This will be the output prefix for all downstream files
-
-# if multiplexing was performed
-export MULTIPLEXING=TRUE
-
-# sequencing mode: <targeted> <whole>
-export SEQUENCING=targeted
+export SPECIES=hg38 # for information purposes only, not required
 ```
+
+### Multiplexing
+
+For more details on setting the correct combinations and which arguments are required, please see [Multiplexing-&-Raw-data-format](https://github.com/SziKayLeung/LRPipeline/wiki/Multiplexing-&-Raw-data-format).
+
+-  `export MULTIPEXING=<TRUE><FALSE>` to specify whether multiplexing was performed
+    - `TRUE` if more than one sample was sequenced on one flow cell
+    - `FALSE` if only one sample sequenced on one flow cell 
+
+-  `export DEMULTIPEX=<TRUE><FALSE>` to specify whether de-multiplexing is required
+
+-  `export DEMULTIPLEX_DIR`: path of demultiplexed files if `DEMULTIPLEX=TRUE`
+
+- `export SEQUENCING=<targeted><whole>` to specify which tool to use for de-multiplexing if `DEMULTIPEX=TRUE`
+  - `targeted`: a panel genes were enriched for sequencing, run *porechop*
+  - `whole`: whole transcriptome profiling, run *pychopper*  
+
+- `export DEMULTIPLEX_SOFTWARE=<Porechop><Pychopper>`
+
+- `export MERGE_FASTQ=<TRUE><FALSE>` to specify whether to merge the fastq files in the demultiplexed folders
+  - `TRUE`: generates `/1b_demultiplex_merged/<sample>_merged.fasta`
+
+<br>
 
 ### Directory 
 
