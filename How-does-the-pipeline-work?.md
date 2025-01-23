@@ -50,6 +50,15 @@ porechop.py
       --verbosity 2
 ```
 
+* For targeted data, we use a custom python script ([subset_polyA_polyT.py](https://github.com/SziKayLeung/LOGen/blob/master/assist_ont_processing/subset_polyA_polyT.py)) to subset reads that 
+    * end with AAAAAAAAAA = plus reads 
+    * start with TTTTTTTTTT = minus reads and therefore need to be reverse complemented 
+
+  Reads that either do not end with a run of As or start with Ts as discarded as `NoPolyA_T`, and reads that have both A and Ts at the start and ends are 
+  similarly discarded as `PolyAT`. Only the plus and reverse complemented minus reads are combined and taken forward for downstream analysis.
+  A minimum of 10 As or 10 Ts are required for reads to be classified as either plus or minus reads.
+
+
 *  `cutadapt -a "A{60}"`: only reads with polyA and polyT tails are kept, and polyA/T tails are longer than 60 nucleotides.
 
 * `-ax splice` for alignment as recommended by *Minimap*. 
