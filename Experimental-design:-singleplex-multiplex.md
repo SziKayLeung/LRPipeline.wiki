@@ -1,12 +1,25 @@
-## Table of Contents
+# Table of Contents
 * [Scenarios](#Scenarios)
 * [Arguments in config file](#arguments-in-config-file)
-   * [Demultiplexed using minKNOW](#demultiplexed-using-minKNOW)
-   * [Not demultiplexed using minKNOW: Whole Transcriptome dataset](#not-demultiplexed-using-minknow-whole-transcriptome-dataset)
-   * [Not demultiplexed using minKNOW: Targeted dataset](#not-demultiplexed-using-minknow-targeted-dataset)
+   * [Single sample](#Singleplex-one-sample)
+   * [Multiple samples](#Multiplex-multiple-samples)
+      * [Demultiplexed using minKNOW](#demultiplexed-using-minKNOW)
+      * [Not demultiplexed using minKNOW: Whole Transcriptome dataset](#not-demultiplexed-using-minknow-whole-transcriptome-dataset)
+      * [Not demultiplexed using minKNOW: Targeted dataset](#not-demultiplexed-using-minknow-targeted-dataset)
 
-## Scenarios
-Depending on the when the sequencing was generated, the raw fastq files delivered may either be:
+# Scenarios
+
+The sequencing data from a single flow cell can either be derived from
+- one sample i.e not multiplexed, `MULTIPEXING=FALSE`
+or
+- multiple samples i.e. multiplexed, `MULTIPEXING=TRUE` 
+
+<br>
+<p align="center">
+<img src="https://github.com/user-attachments/assets/42b53968-53d2-491d-bf68-f325af4c5103" width="950" height="550">
+</p>
+
+In the case where multiplexing is performed, the raw fastq files delivered may either be:
 1. **basecalled and demultiplexed** during sequencing using the minKNOW: all raw fastq files are deposited in separate barcode folders (i.e. `barcode01`, `barcode02`).   
 2. **basecalled but not demultiplexed** using the minKNOW: all raw fastq files are deposited in one folder named `fastq_pass`
 
@@ -16,16 +29,24 @@ While it is easier and quicker to perform demultiplexing with the minKNOW, there
 
 In this scenario, we use a more flexible tool (_Porechop_) that allows users to optimise settings and add additional barcode sequences. 
 
-<br>
-<p align="center">
-<img src="https://github.com/user-attachments/assets/6949b039-485d-4882-a1dd-eeaeb4005282" width="750" height="400">
-</p>
 
-## Arguments in config file 
+
+# Arguments in config file 
+
 In order to set the pipeline correctly, the following arguments should be included in the config file: 
-> [!Note] 
-> Although we always set `MULTIPLEXING=TRUE`, this is not necessary for the config file. Rather the `DEMULTIPLEX=TRUE/FALSE` is key whether to perform de-multiplexing (TRUE) or not (FALSE)
 
+## Singleplex (one sample)
+
+```
+export MULTIPLEXING=FALSE
+export MERGE_FASTQ=FALSE
+export SEQUENCING=whole
+export numSamples=1
+```
+
+## Multiplex (multiple samples)
+> [!Important] 
+> Always set `MULTIPLEXING=TRUE`. The `DEMULTIPLEX=TRUE/FALSE` is key whether to perform de-multiplexing (TRUE) or not (FALSE).
 
 ### Demultiplexed using minKNOW
 ```
