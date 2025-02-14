@@ -16,6 +16,8 @@ sequencing in addition to providing absolute quantification of mRNA isoforms (wi
 generation of a standard curve). It can further assess the validity of the bioinformatic analysis
 as only one unique molecule per ERCC should be detected.
 
+For more information, please visit the [product site](https://www.thermofisher.com/order/catalog/product/4456740).
+
 ## ERCC analysis
 
 >[!WARNING] 
@@ -37,5 +39,7 @@ export GENOME_GTF=/lustre/projects/Research_Project-MRC148213/lsl693/references/
 > This should be different to the directory with the main results
 
 - `export ERCC=TRUE`: to create a symlink between the demultiplexed data that has been previously processed using the reference genome with this working directory
-- `export GENOME_FASTA`: path to the ERCC reference fasta for alignment 
-- `export GENOME_GTF`: path to the ERCC reference gtf for alignment 
+- `export GENOME_FASTA`: path to the ERCC reference fasta for alignment. 
+- `export GENOME_GTF`: path to the ERCC reference gtf for alignment.
+
+Download the ERCC reference fasta and gtf file from [here](https://assets.thermofisher.com/TFS-Assets/LSG/manuals/ERCC92.zip).
