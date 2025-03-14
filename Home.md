@@ -1,7 +1,7 @@
 Welcome to the Long-read Pipeline wiki!
 
 Please see the below main pages:
-* [How does the pipeline work?](https://github.com/SziKayLeung/LRPipeline/wiki/How-does-the-pipeline-work)
+* [How does the pipeline work?](https://github.com/SziKayLeung/LRPipeline/wiki/How-does-the-pipeline-work%3F)
      * Pipeline
      * Rationale
      * Assumptions and Parameters
