@@ -2,6 +2,7 @@
 * [Structure](#Structure)
 * [Dependencies](#Dependencies)
 * [Installation](#Installation)
+* [How to run the pipeline on ISCA](#Installation)
 
 <hr style="height:0.2px;border:none;color:#333;background-color:#333;">
 
@@ -58,3 +59,4 @@ git clone https://github.com/SziKayLeung/LOGen.git
 # config yaml
 export LOGEN_ROOT=/lustre/projects/Research_Project-MRC148213/lsl693/scripts/LOGen
 ```
+
