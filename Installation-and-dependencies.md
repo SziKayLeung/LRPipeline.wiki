@@ -2,7 +2,6 @@
 * [Structure](#Structure)
 * [Dependencies](#Dependencies)
 * [Installation](#Installation)
-* [How to run the pipeline on ISCA](#Installation)
 
 <hr style="height:0.2px;border:none;color:#333;background-color:#333;">
 
