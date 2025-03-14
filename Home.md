@@ -6,7 +6,7 @@ Please see the below main pages:
      * Rationale
      * Assumptions and Parameters
 * [Installation and Dependencies](https://github.com/SziKayLeung/LRPipeline/wiki/Installation-and-dependencies)
-* [How to run the pipeline?](https://github.com/SziKayLeung/LRPipeline/wiki/How-to-run-the-pipeline)
+* [How to run the pipeline?](https://github.com/SziKayLeung/LRPipeline/wiki/How-to-run-the-pipeline%3F)
 
 Further details:
 * [Barcode and sample files](https://github.com/SziKayLeung/LRPipeline/wiki/Barcode-&-sample-files)
