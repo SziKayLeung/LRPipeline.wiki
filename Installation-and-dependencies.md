@@ -44,7 +44,7 @@ See instructions (step 4-5) below for installation
 2. Clone this git repository into folder of choice:  
 3. Create a conda environment using the lrp.conda_env.yml script available in the main FICLE folder:
 ```
-git clone https://github.com/SziKayLeung/LOGen.git
+git clone https://github.com/SziKayLeung/LRPipeline.git
 cd LRPipeline
 conda env create -f lrp.condaEnv.yml
 source activate lrp
