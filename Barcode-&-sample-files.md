@@ -9,7 +9,7 @@ This file is needed post-demultiplexing to process the individual samples and co
 > [!CAUTION]
 >If demultiplexing has already been performed on the machine with generation of multiple folders (e.g., barcode01, barcode02, etc.) of the respective barcodes and demultiplexing is therefore not needed (i.e. `export DEMULTIPLEX = FALSE`), **the names of these folders must be listed in the first column** of the barcode.csv file. Otherwise, the script will fail to recognise the samples.
 
-2. `sample_id.csv` (see [example](https://github.com/SziKayLeung/LRPipeline/blob/READMEs/ont_cDNA/config/sample_id.csv))  
+2. `sample_id.csv` (see [example](https://github.com/SziKayLeung/LRPipeline/blob/dev_ont/ont_cDNA/config/sample_id.csv))  
 This file is needed to replace the "barcode" prefixes with more recognisable IDs after alignment. It also consists of two columns: <old_name> <new_name>. This sample names in the first column (old_name) should match the sample names in the first column of the `barcode.csv`. 
 
 > [!CAUTION]
