@@ -170,3 +170,18 @@ monoexonic=1
 # target genes for additional filtering (none)
 tgenesFile=NA
 ```
+
+### CPAT
+
+Download the [pre-built CPAT hexamer tables and logit regression model](https://cpat.readthedocs.io/en/latest/#build-your-own-hexamer-table) from [here](https://sourceforge.net/projects/rna-cpat/files/prebuilt_models/) and specify the paths. 
+
+> [!Important]
+> Make sure to specify the hexamer table and model to the correct species of interest.
+
+- `export HEXAMER`: path to downloaded pre-built hexamer table
+- `export LOGITMODEL`: path to logit regression model
+
+```
+export HEXAMER=/lustre/projects/Research_Project-MRC148213/lsl693/references/CPAT/Human_Hexamer.tsv
+export LOGITMODEL=/lustre/projects/Research_Project-MRC148213/lsl693/references/CPAT/Human_logitModel.RData
+```
