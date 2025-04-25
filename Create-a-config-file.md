@@ -5,6 +5,8 @@
 * [References](#References)
 * [Rawdata](#Rawdata)
 * [Software](#Software)
+* [Additional filtering](#Additional-filtering)
+* [CPAT](#CPAT)
 
 
 ***
@@ -138,4 +140,33 @@ export SQANTI3_DIR=${SOFTDIR}/SQANTI3
 export SQANTI_JSON=/lustre/projects/Research_Project-MRC190311/scripts/sequencing/longReadseq/SQANTI3-5.1/SQANTI3-5.1/utilities/filter/filter_adapted.json
 CAGE_PEAK=$SQANTI3_DIR/data/ref_TSS_annotation/human.refTSS_v3.1.hg38.bed
 POLYA=$SQANTI3_DIR/data/polyA_motifs/mouse_and_human.polyA_motif.txt
+```
+
+### Additional filtering
+
+**by expression**
+- `export nreads`: minimum number of reads detected for isoform to be retained 
+- `export nsamples`: minimum number of samples detected for isoform to be retained 
+
+**by monoexonic isoforms**
+- `export monoexonic=<0,1,2>`: level of filtering of monoexonic isoforms
+  - `0`: no filtering of mono-exonic isoforms, keep all monoexonic isoforms (default)
+  - `1`: filtering of mono-exonic isoforms that are classified as intergenic, genic intron, genic genomic
+  - `2`: filtering of all mono-exonic isoforms except those classified as FSM
+
+**by specific genes**
+- `export tgenesFile=<NA/tsv_file>`: keeping isoforms annotated to specific genes
+  - `NA`: if not filtering by specific genes
+  - `tsv_file`: path of tsv file listing gene names (i.e APP), no header
+
+```
+# filtering expression (keep all isoforms with minimum 2 reads across any 2 samples)
+export nreads=2
+export nsamples=2
+
+# monoexonic filtering (iltering of mono-exonic isoforms that are classified as intergenic, genic intron, genic genomic)
+monoexonic=1
+
+# target genes for additional filtering (none)
+tgenesFile=NA
 ```
