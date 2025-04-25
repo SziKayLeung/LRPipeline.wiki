@@ -102,7 +102,15 @@ source <path_to_config_file>
    sbatch ${SCRIPT_ROOT}/processing/3_merged_collapse_sqanti3.sh <path_to_ERCC_config_file> 
    ```
 
-10. Perform QC by creating a manifest file and submitting the job submission script:
+10. (Optional) Perform QC by creating a manifest file and submitting the job submission script:
    ```
    sbatch ${SCRIPT_ROOT}/processing/4_QC.sh <path_to_config_file> 
+   ```
+
+11. Perform [additional filtering of the transcriptome dataset and CPAT](https://github.com/SziKayLeung/LRPipeline/wiki/Additional-downstream-processing-post-SQANTI). 
+   > [!Warning] 
+   > Ensure the additional parameters and CPAT files are specified in the config file before running this script. Please check [here](https://github.com/SziKayLeung/LRPipeline/wiki/Create-a-config-file) for more information.
+
+   ```
+   sbatch ${SCRIPT_ROOT}/processing/5_post_sqanti.sh <path_to_config_file> 
    ```
