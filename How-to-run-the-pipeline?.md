@@ -13,7 +13,7 @@
 source <path_to_config_file> 
 ```
 
-5. Manually run the [pipeline.sh](https://github.com/SziKayLeung/LRPipeline/blob/dev_ont/ont_cDNA/run_pipeline.sh) on the ISCA command terminal (interactive node) from lines 26-64. 
+5. If `MULTIPLEXING=TRUE`: Manually run the [pipeline.sh](https://github.com/SziKayLeung/LRPipeline/blob/dev_ont/ont_cDNA/run_pipeline.sh) on the ISCA command terminal (interactive node) from lines 26-64. Otherwise skip to Step 7.
 
     <details>
     <summary>Click to copy the specific code</summary>
@@ -43,42 +43,30 @@ source <path_to_config_file>
         echo "Demultiplexing already performed"
 
       fi
-
-    else
-
-      sample=${ALL_SAMPLES_NAMES[0]}
-      mkdir -p ${WKD_ROOT}/1_basecalled/original
-      cp ${RAW_ROOT_DIR}/${sample}.fastq ${WKD_ROOT}/1_basecalled/original
-      mv ${WKD_ROOT}/1_basecalled/original/${sample}.fastq ${WKD_ROOT}/1_basecalled/original/${sample}_merged.fastq
-      cd ${WKD_ROOT}/1_basecalled
-      seqtk split ${WKD_ROOT}/1_basecalled/original/${sample}_merged.fastq -n 20
-
-      split -l $(( $(wc -l < ${WKD_ROOT}/1_basecalled/original/multiome_pilot_merged.fastq) / 20 / 4 * 4 )) \
-        -d --additional-suffix=_merged.fastq ${WKD_ROOT}/1_basecalled/original/multiome_pilot_merged.fastq ${sample}_
-
-    fi  
+    
+    fi
     ```
 
     </details>
 
-6. Check that Step 5 ran successfully, by either checking that:
+6. If `MULTIPLEXING=TRUE`, check that Step 5 ran successfully, by either checking that:
    * the original demultiplexed files are present in the `${WKD_ROOT}/1_demultiplex` **if** `MULTIPLEXING=TRUE` & `DEMULTIPLEX=FALSE`
    * there are files from performing Porechop in `${WKD_ROOT}/1_demultiplex/split` **if** `MULTIPLEXING=TRUE` & `SEQUENCING=TARGETED`
-   * there are 20 files in `${WKD_ROOT}/1_basecalled` all ending `_merged.fastq` **if** `MULTIPLEXING=FALSE`
 
 >[!Caution]
 > Do not proceed if the checks in step 6 are not fulfilled!
 
 7. Submit [job submission script](https://github.com/SziKayLeung/LRPipeline/blob/dev_ont/ont_cDNA/processing/2_cutadapt_minimap2_tclean.sh) for alignment and transcriptClean
-   *  if MULTIPLEXING=TRUE 
+   *  if `MULTIPLEXING=TRUE`
 
       ```
       sbatch --array=0-$((numSamples - 1)) ${SCRIPT_ROOT}/processing/2_cutadapt_minimap2_tclean.sh <path_to_config_file>
       ```
-   * if MULTIPLEXING=FALSE
+   * if `MULTIPLEXING=FALSE`
 
      ```
-     sbatch ${SCRIPT_ROOT}/processing/2_cutadapt_minimap2_tclean.sh <path_to_config_file> 
+     totalSplitSamples=$((numSamples * 20))
+     sbatch --array=0-$((totalSplitSamples - 1))%5 ${SCRIPT_ROOT}/processing/2_cutadapt_minimap2_tclean.sh <path_to_config_file> 
      ```
 
 8. Once step 7 is complete, submit [job submission script](https://github.com/SziKayLeung/LRPipeline/blob/dev_ont/ont_cDNA/processing/3_merged_collapse_sqanti3.sh) for collapse and sqanti
