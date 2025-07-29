@@ -74,3 +74,14 @@ This means that indels up to 10 bases in length will be considered for correctio
 The alignment coverage was lowered after analysis with ERCC spike-ins to achieve a balance between maximising coverage (especially for the less abundant molecules) and minimising false negatives from RNA degradation.
 
 * `--do-not-collapse-extra-5exons`: 5' shorter transcripts which miss one or multiple 5' exons are not collapsed to a longer transcript.
+
+* default parameters of Iso-Seq collapse
+```
+  --max-fuzzy-junction            INT    Ignore mismatches or indels shorter than or equal to N. [5]
+  --max-5p-diff                   INT    Maximum allowed 5' difference if on same exon. [50]
+  --max-3p-diff                   INT    Maximum allowed 3' difference if on same exon. [100]
+```
+<img width="786" height="267" alt="image" src="https://github.com/user-attachments/assets/64645222-af4f-4276-a935-09bbdd9302b3" />
+
+Parameters suggested by Gloria Sheynkman's group:  
+`--max-fuzzy-junction 0 --max-5p-diff 100 --max-3p-diff 200`
