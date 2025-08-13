@@ -22,7 +22,7 @@ export SPECIES=hg38 # for information purposes only, not required
 
 ### Multiplexing
 
-For more details on setting the correct combinations and which arguments are required, please see [Multiplexing-&-Raw-data-format](https://github.com/SziKayLeung/LRPipeline/wiki/Multiplexing-&-Raw-data-format).
+For more details on setting the correct combinations and which arguments are required, please see [Experimental-design:-singleplex-multiplex](https://github.com/SziKayLeung/LRPipeline/wiki/Experimental-design:-singleplex-multiplex).
 
 -  `export MULTIPEXING=<TRUE><FALSE>` to specify whether multiplexing was performed
     - `TRUE` if more than one sample was sequenced on one flow cell
