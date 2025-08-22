@@ -72,4 +72,4 @@ cd ..
 
 Due to changes in SQANTI3's dependencies, you have had to create two conda environments. The pipeline will runs all but squanti in the ```lrp``` environment, but will switch to the ```sqanti3``` environment to run that step of the pipeline.
 
-Once you've installed all the software needed to run the pipeline, you can set up your config and file: [Creating a config file](https://github.com/SziKayLeung/LRPipeline/wiki/Create-a-config-file)
+Once you've installed all the software needed to run the pipeline, you can set up your config file: [Creating a config file](https://github.com/SziKayLeung/LRPipeline/wiki/Create-a-config-file)
