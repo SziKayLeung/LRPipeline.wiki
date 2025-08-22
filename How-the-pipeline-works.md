@@ -1,19 +1,38 @@
-### Table of Contents
-* [Pipeline](#Pipeline)
-* [Rationale](#Rationale)
-* [Assumptions and parameters](#assumptions-and-parameters)
+
+# LRPipeline
+The long-read pipeline was developed to process long-read data from Oxford Nanopore technologies using third-party packages and software. Here, you can find a description of the software used and assumptions made in software parameter selection. 
+
+Setting up and running the pipeline is divided into the following sections:
+- [Installing dependencies](https://github.com/SziKayLeung/LRPipeline/wiki/Installation-and-dependencies)
+- [Setting up barcode and sample files](https://github.com/SziKayLeung/LRPipeline/wiki/Barcode-&-sample-files)
+- [Creating a config file](https://github.com/SziKayLeung/LRPipeline/wiki/Create-a-config-file)
+- [Running the pipeline](https://github.com/SziKayLeung/LRPipeline/wiki/How-to-run-the-pipeline)
 
 
-***
+> [!IMPORTANT] 
+> The pipeline is currently compatible with bulk data, both multiplexed and not, but can not yet be used for single cell experiments, although this is a work in progress.
 
-### Pipeline
-The long-read pipeline was developed to process long-read data from both Pacific Biosciences and Oxford Nanopore technologies using third-party packages and software. 
-
+## How the pipeline works
 <p align="center">
 <img src="https://github.com/user-attachments/assets/a407a3ac-a133-44cd-a5e4-988e66c7b1a7" width="400" height="500">
 </p>
 
-### Rationale
+### Software used for processing
+1. [Porechop](https://github.com/rrwick/Porechop) or [Pychopper](https://github.com/epi2me-labs/pychopper) - demultiplexing
+2. [Cutadapt](https://cutadapt.readthedocs.io/en/stable/) - removing polyA tail
+3. [Minimap2](https://lh3.github.io/minimap2/minimap2.html) - alignment to transcriptome
+4. [Transcript Clean](https://github.com/mortazavilab/TranscriptClean?tab=readme-ov-file) - correction of aligned reads
+5. [pbmm2](https://github.com/PacificBiosciences/pbmm2) - realignment to transcriptome
+6. [isoseq3 collapse](https://isoseq.how/classification/isoseq-collapse.html) - collapse reads to transcripts and [custom scripts](https://github.com/SziKayLeung/LOGen) for extracting abundance per sample
+7. [SQANTI3](https://github.com/ConesaLab/SQANTI3/tree/master) (>v5.0) - annotate transcripts 
+
+Others required are:
+- seqtk seq
+- samtools
+- htsbox samview
+- picard
+
+### Rationale of software chosen
 
 The rationale behind the choice of software was based on several factors, namely:
 1. Validation of transcripts identified through this pipeline. 
@@ -24,8 +43,15 @@ The rationale behind the choice of software was based on several factors, namely
 
 4. Ensure similar steps to process long-read data from both platforms for downstream merging, if required. 
 
-### Assumptions and parameters
+### Custom scripts from LOGen GitHub repo
+- [subset_polyA_polyT.py](https://github.com/SziKayLeung/LOGen/blob/master/assist_ont_processing/subset_polyA_polyT.py): identify plus and minus reads from strings of As and Ts at the end and start of reads (only if running _porechop_). 
+- [adapt_cupcake_to_ont.py](https://github.com/SziKayLeung/LOGen/blob/master/assist_ont_processing/adapt_cupcake_to_ont.py): generate `sample_id.csv` of the ONT raw reads sequenced per sample
+- [demux_cupcake_collapse.py](https://github.com/SziKayLeung/LOGen/blob/master/assist_ont_processing/demux_cupcake_collapse.py): use the `read_stat.txt` file generated from _IsoSeq3 collapse_ and `sample_id.csv` to extract the transcript abundance per sample
 
+
+
+### Assumptions and parameters
+For some of the software used, parameters need to be selected.
 Listed below are the parameters that we have particularly specified when running the pipeline (these can be found in the `functions.sh` script), all other parameters were kept as default. 
 
 * De-multiplexing using *Porechop* - the below parameters were taken from the Wellcome Trust Transcriptomics course 2018 led by I.Ragoussis's lab
@@ -85,3 +111,6 @@ The alignment coverage was lowered after analysis with ERCC spike-ins to achieve
 
 Parameters suggested by Gloria Sheynkman's group:  
 `--max-fuzzy-junction 0 --max-5p-diff 100 --max-3p-diff 200`
+
+
+To use the pipeline, start by [Installing dependencies](https://github.com/SziKayLeung/LRPipeline/wiki/Installation-and-dependencies)
