@@ -1,6 +1,4 @@
-# LRPipeline
-
-* [How the pipeline works](#How-the-pipeline-works)
+* [Outline of the bioinformatics pipeline](#Outline-of-the-bioinformatics-pipeline)
 * [Software](#Software)
    *  [Third-party software](#Third-party-software)
    *  [Rationale of software chosen](#Rationale-of-software-chosen)
@@ -10,7 +8,7 @@
 
 <br>
 
-## How the pipeline works
+## Outline of the bioinformatics pipeline
 
 The long-read pipeline was developed to process cDNA transcriptome sequencing long-read data from Oxford Nanopore technologies (ONT) using third-party packages and software. Please find below an outline of the bioinformatics pipeline. In brief, each sample (whether ran singularly i.e. one sample in one flow cell or multiplexed i.e. multiple samples in one flow cell) is processed individually from trimming the adaptors through to mapping and correction using the reference genome. The corrected reads are then re-aligned and collapsed into transcripts as one transcriptome dataset. Transcriptome annotation is then performed using _SQANTI3_ with optional input of other publicly available datasets. 
 
