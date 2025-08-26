@@ -11,4 +11,4 @@ Please see the below main pages:
      * [Create a config file](https://github.com/SziKayLeung/LRPipeline/wiki/Create-a-config-file)
      * [Experimental design: singleplex multiplex](https://github.com/SziKayLeung/LRPipeline/wiki/Experimental-design:-singleplex-multiplex)
      * [ERCC](https://github.com/SziKayLeung/LRPipeline/wiki/ERCC)
-     
+4. [Output](https://github.com/SziKayLeung/LRPipeline/wiki/Output)
