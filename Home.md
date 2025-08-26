@@ -1,12 +1,12 @@
 Welcome to the Long-read Pipeline wiki!
 
 Please see the below main pages:
-* [How the pipeline works](https://github.com/SziKayLeung/LRPipeline/wiki/How-the-pipeline-works)
+1. [How the pipeline works](https://github.com/SziKayLeung/LRPipeline/wiki/How-the-pipeline-works)
      * Pipeline
      * Rationale
      * Assumptions and Parameters
-* [Installation and Dependencies](https://github.com/SziKayLeung/LRPipeline/wiki/Installation-and-dependencies)
-* [How to run the pipeline](https://github.com/SziKayLeung/LRPipeline/wiki/How-to-run-the-pipeline)
+2. [Installation and Dependencies](https://github.com/SziKayLeung/LRPipeline/wiki/Installation-and-dependencies)
+3. [How to run the pipeline](https://github.com/SziKayLeung/LRPipeline/wiki/How-to-run-the-pipeline)
      * [Barcode and sample files](https://github.com/SziKayLeung/LRPipeline/wiki/Barcode-&-sample-files)
      * [Create a config file](https://github.com/SziKayLeung/LRPipeline/wiki/Create-a-config-file)
      * [Experimental design: singleplex multiplex](https://github.com/SziKayLeung/LRPipeline/wiki/Experimental-design:-singleplex-multiplex)
