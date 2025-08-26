@@ -1,12 +1,14 @@
-
-<hr style="height:0.2px;border:none;color:#333;background-color:#333;">
-
-# Installation
 This pipeline is dependent on existing packages and repos. To make running it easier, conda environments have been used to manage dependencies.
 If this is your first time running this pipeline, you need to install the necessary conda environments and packages.
 
+* [Installing Conda](#Installing-Conda)
+* [Setting up LRPipeline](#Setting-up-LRPipeline)
+* [How to run the pipeline?](#How-to-run-the-pipeline?)
+
 > [!Note]
 > If some part of this pipeline is not working for you, please let us know by raising a GitHub issue here: [Raise an issue](https://github.com/SziKayLeung/LRPipeline/issues)
+
+<br>
 
 ## Installing Conda
 If you already have conda installed, make sure it is up to date by running 
@@ -31,7 +33,10 @@ export PATH="$HOME/miniconda3/bin:$PATH"
 > [!Note]
 > ```~``` represents your home folder, so that is where conda will be installed. If you want to change the location, replace ```~``` and ```$HOME``` with your wanted file path.
 
+<br>
+
 ## Setting up LRPipeline
+
 Next, you will need to clone this git repository. First, move into your project directory using ```cd <Path to project directory>```. 
 
 To clone this git repo and set up the conda environment run:
@@ -72,4 +77,8 @@ cd ..
 
 Due to changes in SQANTI3's dependencies, you have had to create two conda environments. The pipeline will runs all but squanti in the ```lrp``` environment, but will switch to the ```sqanti3``` environment to run that step of the pipeline.
 
-Once you've installed all the software needed to run the pipeline, you can set up your config file: [Creating a config file](https://github.com/SziKayLeung/LRPipeline/wiki/Create-a-config-file)
+<br>
+
+## How to run the pipeline?
+
+Once you've installed all the software needed to run the pipeline, you are now ready to [run the pipeline](https://github.com/SziKayLeung/LRPipeline/wiki/How-to-run-the-pipeline)
