@@ -66,12 +66,8 @@ export LOGEN_ROOT=<Path to project directory>/LOGen
 Install SQANTI3
 ```
 conda deactivate
-wget https://github.com/ConesaLab/SQANTI3/releases/download/v5.5/SQANTI3_v5.5.zip
-mkdir sqanti3
-unzip SQANTI3_v5.5.zip -d sqanti3 
-rm SQANTI3_v5.5.zip
 cd sqanti3
-conda env create -f SQANTI3.conda_env.yml
+conda env create -f sqanti3.yml
 cd ..
 ```
 
