@@ -6,7 +6,7 @@
    *  [Rationale of software chosen](#Rationale-of-software-chosen)
    *  [Custom scripts](#Custom-scripts)
 * [Assumptions and parameters](#Assumptions-and-parameters)
-* [How to install the pipeline](How-to-install-the-pipeline)
+* [How to install the pipeline](#How-to-install-the-pipeline)
 
 <br>
 
@@ -120,6 +120,8 @@ The alignment coverage was lowered after analysis with ERCC spike-ins to achieve
 
 Parameters suggested by Gloria Sheynkman's group:  
 `--max-fuzzy-junction 0 --max-5p-diff 100 --max-3p-diff 200`
+
+<br>
 
 ## How to install the pipeline
 
