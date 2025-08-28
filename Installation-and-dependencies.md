@@ -66,9 +66,7 @@ export LOGEN_ROOT=<Path to project directory>/LOGen
 Install SQANTI3
 ```
 conda deactivate
-cd sqanti3
 conda env create -f sqanti3.yml
-cd ..
 ```
 
 Due to changes in SQANTI3's dependencies, you have had to create two conda environments. The pipeline will runs all but squanti in the ```lrp``` environment, but will switch to the ```sqanti3``` environment to run that step of the pipeline.
