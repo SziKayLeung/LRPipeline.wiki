@@ -73,4 +73,4 @@ Due to changes in SQANTI3's dependencies, you have had to create two conda envir
 <br>
 
 
-Once you've installed all the software needed to run the pipeline, you are now ready to [run the pipeline](https://github.com/SziKayLeung/LRPipeline/wiki/How-to-run-the-pipeline)
+Once you've installed all the software needed to run the pipeline, you are now ready to [prepare your input files](https://github.com/SziKayLeung/LRPipeline/wiki/Prepare-your-input-files)
