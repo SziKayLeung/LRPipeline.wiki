@@ -3,7 +3,6 @@ If this is your first time running this pipeline, you need to install the necess
 
 * [Installing Conda](#Installing-Conda)
 * [Setting up LRPipeline](#Setting-up-LRPipeline)
-* [How to run the pipeline?](#How-to-run-the-pipeline?)
 
 > [!Note]
 > If some part of this pipeline is not working for you, please let us know by raising a GitHub issue here: [Raise an issue](https://github.com/SziKayLeung/LRPipeline/issues)
