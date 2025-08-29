@@ -67,6 +67,7 @@ cd ..
 Install SQANTI3
 ```
 conda deactivate
+cd LRPipeline
 conda env create -f sqanti3.yml
 ```
 
