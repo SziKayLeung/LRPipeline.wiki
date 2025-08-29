@@ -60,7 +60,9 @@ cd ..
 Clone the LOGen repo
 ``` 
 git clone https://github.com/SziKayLeung/LOGen.git
-export LOGEN_ROOT=<Path to project directory>/LOGen
+cd LOGen
+export LOGEN_ROOT=$(pwd)
+cd ..
 ```
 Install SQANTI3
 ```
