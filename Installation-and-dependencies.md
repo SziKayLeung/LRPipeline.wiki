@@ -1,7 +1,6 @@
 This pipeline is dependent on existing packages and repos. To make running it easier, conda environments have been used to manage dependencies.
 If this is your first time running this pipeline, you need to install the necessary conda environments and packages.
 
-* [Installing Conda](#Installing-Conda)
 * [Setting up LRPipeline](#Setting-up-LRPipeline)
 
 > [!Note]
@@ -9,32 +8,12 @@ If this is your first time running this pipeline, you need to install the necess
 
 <br>
 
-## Installing Conda
-If you already have conda installed, make sure it is up to date by running 
-```
-conda update conda --dry-run
-``` 
-
-To update conda to the newest stable version, run 
-```
-conda update -n base -c defaults conda
-```
-
-If you do not have conda (i.e. running the above returned ```conda command not found```), here is how to install it:
-
-```
-mkdir -p ~/miniconda3
-wget https://repo.anaconda.com/miniconda/Miniconda3-latest-Linux-x86_64.sh -O ~/miniconda3/miniconda.sh
-bash ~/miniconda3/miniconda.sh -b -u -p ~/miniconda3
-rm ~/miniconda3/miniconda.sh
-export PATH="$HOME/miniconda3/bin:$PATH"
-```
-> [!Note]
-> ```~``` represents your home folder, so that is where conda will be installed. If you want to change the location, replace ```~``` and ```$HOME``` with your wanted file path.
-
-<br>
 
 ## Setting up LRPipeline
+First you will need to load conda on ISCA:
+```
+module load Miniconda2/4.3.21
+```
 
 Next, you will need to clone this git repository. First, move into your project directory using ```cd <Path to project directory>```. 
 
