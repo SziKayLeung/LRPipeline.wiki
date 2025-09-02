@@ -13,7 +13,7 @@
 The long-read pipeline was developed to process cDNA transcriptome sequencing long-read data from Oxford Nanopore technologies (ONT) using third-party packages and software. Please find below an outline of the bioinformatics pipeline. In brief, each sample (whether ran singularly i.e. one sample in one flow cell or multiplexed i.e. multiple samples in one flow cell) is processed individually from trimming the adaptors through to mapping and correction using the reference genome. The corrected reads are then re-aligned and collapsed into transcripts as one transcriptome dataset. Transcriptome annotation is then performed using _SQANTI3_ with optional input of other publicly available datasets. 
 
 > [!IMPORTANT] 
-> The pipeline is currently compatible with bulk transcriptome cDNA sequencing data (single sample and multiplexed samples per flow cell). It is not currently developed for single cell experiments, although this is a work in progress.
+> The pipeline is currently compatible with bulk transcriptome cDNA sequencing data (single sample and multiplexed samples per flow cell). It is not currently developed for single cell experiments, although this is a work in progress. It is also currently set up to run on the ISCA server, so would need to be adapted if run by someone outside of the University of Exeter.
 
 <p align="center">
 <img width="509" height="570" alt="image" src="https://github.com/user-attachments/assets/d7cc1668-b1e1-413a-a800-29c8d9bdddb4" />
