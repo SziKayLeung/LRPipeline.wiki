@@ -15,9 +15,15 @@ The data provided by the Exeter Sequencing Services is typically already basecal
 * `barcode01`: Data corresponding to the barcodes unique to the sample. There are 24 folders referring to the 24 barcodes (barcode01, barcode02, barcode03...barcode24). If multiplexing was not performed (i.e. only one sample per flow cell), there will be no barcodes folders.
 * `fastq.gz`: Basecalled FASTQ file.
 
+Specify the full path of the common parent directory of basecalled FASTQ files for each flow cell in the [configuration file](#Configuration-file). For example: 
+```
+export DEMULTIPLEX_DIR=(<full_path>/0_raw/)
+```
+
 >[!Important]
 > The current pipeline is developed for basecalled FASTQ data as input. If your sequencing data is in Pod5 format (i.e. not been basecalled), please [basecall](https://github.com/nanoporetech/dorado) before proceeding! 
 
+### Multiple samples, 1 or more flow cells 
 Typical tree structure of basecalled data in a project where samples were multiplexed and multiple flow cells were used:
 ```
 0_raw*
@@ -45,6 +51,7 @@ Typical tree structure of basecalled data in a project where samples were multip
 >[!Note]
 > Each barcode folder (sample) has multiple FASTQ files, and more sequencing data for a sample results in more FASTQ files. You would notice that there will be a few FASTQ files even in the folders where the barcode has not be used - this files are ignored in the pipeline. 
 
+### 1 sample per flow cell, 1 or more flow cells 
 Typical tree structure of basecalled data in a project where only one sample was multiplexed but multiple flow cells were used (so no intermediate barcode folders):
 ```
 0_raw*
@@ -69,22 +76,14 @@ avoid confusion in the sample datasheet.
 
 This datasheet is essential for projects where multiple samples have been sequenced in either 1 or multiple flow cells, and as such multiple barcodes are used. As shown in the above tree diagrams, data is generated even for barcodes that may not have been used in the experiment. It is therefore imperative to only process sequencing data corresponding to the barcodes used. 
 
-Please create this as a CSV file and save it to a location accessible on the Linux machine.
-
-### Multiple samples, 1 flow cell 
-
-The [CSV](https://github.com/SziKayLeung/LRPipeline/blob/dev_ont/ont_cDNA/config/barcode.csv) file needs to have two columns: 
-1. 1st column lists the barcodes used and **must exactly match the names of the corresponding barcode folders** as shown in the tree diagram above. Otherwise, the pipeline will fail to recognise the barcodes.  
-2. 2nd column refers to the corresponding sample ID for that barcode, which is used for labelling downstream files. 
-
+Please create this as a CSV file and save it to a location accessible on the Linux machine. 
+Set `BARCODE_CONFIG` to the full path of the saved file in the [configuration file](#Configuration-file). 
 ```
-# In this project, two barcodes were used in one flow cell
-# barcode,sampleID
-barcode01,sample1
-barcode02,sample2
+BARCODE_CONFIG=${SCRIPT_ROOT}/config/barcode.csv
+export ALL_SAMPLES_NAMES=($(awk -F "\"*,\"*" '{print $1}' ${BARCODE_CONFIG})) # no need to update
 ```
 
-### Multiple samples, multiple flow cell 
+### Multiple samples, 1 or more flow cells 
 The [CSV](https://github.com/SziKayLeung/LRPipeline/blob/dev_ont/ont_cDNA/config/barcode_mulipleFlowCells.csv) file needs to have three columns: 
 1. 1st column lists the labelled flow cell and barcodes used, separated by an underscore. **The first part before the underscore must exactly match the names of the corresponding flow cell, and the second part after the underscore must exactly match the corresponding barcode folder.** Conceptually, the underscore represents the directory separator `/`, so `Batch1_barcode01` corresponds to the path `Batch1/barcode01`, as shown in the tree diagram above. 
 2. 2nd column refers to the corresponding sample ID for that barcode, which is used for labelling downstream files. 
