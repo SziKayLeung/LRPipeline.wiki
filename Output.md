@@ -1,5 +1,6 @@
 An example of the intermediate folders and files generated after running the pipeline from start to finish is provided below.
 
+* `0_log` = Logs from running the pipeline. 
 * `1_demultiplex` = Raw basecalled data (fastq) from the sequencing services. The different batches refer to the different flow cells.   
 * `1b_demultiplex_merged` = Fastq file for each sample.  
 * `2_cutadapt_merge` = Fastq output for each sample from trimming adaptors using _Pychopper_/_Porechop_ and the orientated reads from running _Cutadapt_.
@@ -15,6 +16,13 @@ Please refer to the above links for more information on the output files generat
 
 ```
 Working_root_directory
+├─ 0_log/
+│  ├─ 2_cutadapt_minimap2_tclean-<jobsubmissionID>_0.e  # error files for sample 1 from running cutadatpt, minimap2, transcriptClean
+│  ├─ 2_cutadapt_minimap2_tclean-<jobsubmissionID>_0.o  # output files for sample 1
+│  ├─ 2_cutadapt_minimap2_tclean-<jobsubmissionID>_1.e  # error files for sample 2
+│  ├─ 2_cutadapt_minimap2_tclean-<jobsubmissionID>_1.o  # output files for sample 2
+│  ├─ 3_merged_collapse_sqanti3-<jobsubmissionID>.e     # error file from running collapse and sqanti across all samples
+│  ├─ 3_merged_collapse_sqanti3-<jobsubmissionID>.o     # output file from running collapse and sqanti across all samples
 ├─ 1_demultiplex/
 │  ├─ Batch1/
 │  ├─ Batch2/
