@@ -13,7 +13,21 @@
 source <path_to_config_file> 
 ```
 
-5. If `MULTIPLEXING=TRUE`: Manually run the [pipeline.sh](https://github.com/SziKayLeung/LRPipeline/blob/dev_ont/ont_cDNA/run_pipeline.sh) on the ISCA command terminal (interactive node) from lines 26-64. Otherwise skip to Step 7.
+5. Copy the below code to the terminal to create the output folders
+```
+if [ ${DEMULTIPLEX} == TRUE ]; then
+  mkdir -p ${WKD_ROOT}/1_basecalled
+else
+  mkdir -p ${WKD_ROOT}/1_demultiplex ${WKD_ROOT}/1b_demultiplex_merged
+fi
+mkdir -p ${WKD_ROOT}/0_log
+mkdir -p ${WKD_ROOT}/2_cutadapt_merge ${WKD_ROOT}/3_minimap ${WKD_ROOT}/4_tclean ${WKD_ROOT}/5_cupcake
+mkdir -p ${WKD_ROOT}/5_cupcake/5_align
+mkdir -p $WKD_ROOT/5_cupcake/5_align/combined
+mkdir -p $WKD_ROOT/5_cupcake/6_collapse $WKD_ROOT/5_cupcake/7_sqanti3
+```
+
+6. If `MULTIPLEXING=TRUE`: Manually run the [pipeline.sh](https://github.com/SziKayLeung/LRPipeline/blob/dev_ont/ont_cDNA/run_pipeline.sh) on the ISCA command terminal (interactive node) from lines 26-64. Otherwise skip to Step 7.
 
     <details>
     <summary>Click to copy the specific code</summary>
@@ -49,14 +63,14 @@ source <path_to_config_file>
 
     </details>
 
-6. If `MULTIPLEXING=TRUE`, check that Step 5 ran successfully, by either checking that:
+7. If `MULTIPLEXING=TRUE`, check that Step 6 ran successfully, by either checking that:
    * the original demultiplexed files are present in the `${WKD_ROOT}/1_demultiplex` **if** `MULTIPLEXING=TRUE` & `DEMULTIPLEX=FALSE`
    * there are files from performing Porechop in `${WKD_ROOT}/1_demultiplex/split` **if** `MULTIPLEXING=TRUE` & `SEQUENCING=TARGETED`
 
 >[!Caution]
-> Do not proceed if the checks in step 6 are not fulfilled!
+> Do not proceed if the checks in step 7 are not fulfilled!
 
-7. Submit [job submission script](https://github.com/SziKayLeung/LRPipeline/blob/dev_ont/ont_cDNA/processing/2_cutadapt_minimap2_tclean.sh) for alignment and transcriptClean
+8. Submit [job submission script](https://github.com/SziKayLeung/LRPipeline/blob/dev_ont/ont_cDNA/processing/2_cutadapt_minimap2_tclean.sh) for alignment and transcriptClean
    *  if `MULTIPLEXING=TRUE`
 
       ```
@@ -69,7 +83,7 @@ source <path_to_config_file>
      sbatch --array=0-$((totalSplitSamples - 1))%5 ${SCRIPT_ROOT}/processing/2_cutadapt_minimap2_tclean.sh <path_to_config_file> 
      ```
 
-8. Once step 7 is complete, submit [job submission script](https://github.com/SziKayLeung/LRPipeline/blob/dev_ont/ont_cDNA/processing/3_merged_collapse_sqanti3.sh) for collapse and sqanti
+9. Once step 8 is complete, submit [job submission script](https://github.com/SziKayLeung/LRPipeline/blob/dev_ont/ont_cDNA/processing/3_merged_collapse_sqanti3.sh) for collapse and sqanti
 
     ```    
     sbatch ${SCRIPT_ROOT}/processing/3_merged_collapse_sqanti3.sh <path_to_config_file> 
@@ -78,7 +92,7 @@ source <path_to_config_file>
 > [!Important] 
 > Only perform ERCC analysis if ERCC is included in the experiment and user wants to include output in QC, otherwise skip to step 10. 
 
-9. Perform ERCC analysis (see [here](https://github.com/SziKayLeung/LRPipeline/wiki/ERCC) for instructions) by creating an ERCC config file (see [Example](https://github.com/SziKayLeung/LRPipeline/blob/dev_ont/ont_cDNA/config/config_ERCC.yaml)). 
+10. Perform ERCC analysis (see [here](https://github.com/SziKayLeung/LRPipeline/wiki/ERCC) for instructions) by creating an ERCC config file (see [Example](https://github.com/SziKayLeung/LRPipeline/blob/dev_ont/ont_cDNA/config/config_ERCC.yaml)). 
 
    Then submit the job submission script (this should be completely very quickly):
 
@@ -90,12 +104,12 @@ source <path_to_config_file>
    sbatch ${SCRIPT_ROOT}/processing/3_merged_collapse_sqanti3.sh <path_to_ERCC_config_file> 
    ```
 
-10. (Optional) Perform QC by creating a manifest file and submitting the job submission script:
+11. (Optional) Perform QC by creating a manifest file and submitting the job submission script:
    ```
    sbatch ${SCRIPT_ROOT}/processing/4_QC.sh <path_to_config_file> 
    ```
 
-11. Perform [additional filtering of the transcriptome dataset and CPAT](https://github.com/SziKayLeung/LRPipeline/wiki/Additional-downstream-processing-post-SQANTI). 
+12. Perform [additional filtering of the transcriptome dataset and CPAT](https://github.com/SziKayLeung/LRPipeline/wiki/Additional-downstream-processing-post-SQANTI). 
    > [!Warning] 
    > Ensure the additional parameters and CPAT files are specified in the config file before running this script. Please check [here](https://github.com/SziKayLeung/LRPipeline/wiki/Create-a-config-file) for more information.
 
