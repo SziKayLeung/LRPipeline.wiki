@@ -4,6 +4,7 @@ To run the bioinformatics pipeline, a config file of the file paths and paramete
 * [Multiplexing](#Multiplexing)
 * [References](#References)
 * [Software](#Software)
+* [Parameters](#Parameters)
 
 Optional parameters for post _SQANTI_ analysis
 * [Additional filtering](#Additional-filtering)
@@ -51,7 +52,7 @@ export numSamples=42
 
 -  `export DEMULTIPEX=<TRUE><FALSE>` to specify whether de-multiplexing is required [Default = FALSE]
 
--  `export DEMULTIPLEX_DIR`: list of the paths of basecalled FASTQ files for each flow cell if `DEMULTIPLEX=TRUE`. Please see [here](https://github.com/SziKayLeung/LRPipeline/wiki/input) for more information. 
+-  `export DEMULTIPLEX_DIR`: paths of the common parent directory of basecalled FASTQ files for each flow cell if `DEMULTIPLEX=TRUE`. The subfolders (e.g., Batch1, Batch2) should be placed inside this common parent directory. Please see [here](https://github.com/SziKayLeung/LRPipeline/wiki/input) for more information.
 
 -  `export RAW_ROOT_DIR`: path of basecalled FASTQ files for each flow cell if `DEMULTIPLEX=FALSE`
 
@@ -72,10 +73,7 @@ Below is the typical configuration for a project where whole transcriptome seque
 export SEQUENCING=whole
 export MULTIPLEXING=TRUE
 export DEMULTIPLEX=FALSE
-export DEMULTIPLEX_DIR=(
-/lustre/projects/Research_Project-MRC190311/longReadSeq/ONTRNA/Mouse/APPKI/0_raw/Batch1
-/lustre/projects/Research_Project-MRC190311/longReadSeq/ONTRNA/Mouse/APPKI/0_raw/Batch2
-)
+export DEMULTIPLEX_DIR=(/lustre/projects/Research_Project-MRC190311/longReadSeq/ONTRNA/Mouse/APPKI/0_raw/)
 export MERGE_FASTQ=TRUE
 export DEMULTIPLEX_SOFTWARE=Pychopper
 BARCODE_CONFIG=${SCRIPT_ROOT}/config/barcode.csv
@@ -155,8 +153,35 @@ CAGE_PEAK=$SQANTI3_DIR/data/ref_TSS_annotation/human.refTSS_v3.1.hg38.bed
 POLYA=$SQANTI3_DIR/data/polyA_motifs/mouse_and_human.polyA_motif.txt
 ```
 
-## Additional filtering
+<br>
 
+## Parameters
+
+- ONT library kit
+  - `export ONTKit=LSK114`: ONT library kit used for library preparation (needed for pychopper) [options: PCS109,PCS110,PCS111,PCS114,LSK114,PCB111,PCB114]
+
+- Iso-Seq collapse threshold: parameters for setting the distance for collapsing. See [here](https://isoseq.how/classification/isoseq-collapse.html) for more details. Note, the default parameters (given below) would be used if not specified in the config file 
+  - `minalnidentity=0.95`: minimum alignment identity of the transcript to the reference transcript for it to be retained for collapsing
+  - `minalncoverage=0.85`: minimum alignment coverage of the transcript to the reference transcript for it to be retained for collapsing
+  - `maxfuzzyjunction=5`:  ignore mismatches or indels shorter than or equal to N for transcripts to be collapsed together
+  -  `max5pdiff=100`: maximum allowed 5' difference if on same exon for transcripts to be collapsed together
+  -  `max3pdiff=200`: maximum allowed 3' difference if on same exon for transcripts to be collapsed together 
+
+
+```
+ONTKit=LSK114
+minalnidentity=0.95
+minalncoverage=0.85
+maxfuzzyjunction=0
+max5pdiff=100
+max3pdiff=200
+```
+
+
+***
+
+
+## Additional filtering
 **by expression**
 - `export nreads`: minimum number of reads detected for isoform to be retained 
 - `export nsamples`: minimum number of samples detected for isoform to be retained 
