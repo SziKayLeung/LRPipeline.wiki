@@ -39,10 +39,13 @@ cd ..
 Clone the LOGen repo
 ``` 
 git clone https://github.com/SziKayLeung/LOGen.git
-cd LOGen
-export LOGEN_ROOT=$(pwd)
-cd ..
 ```
+
+Clone the SQANTI3 repo for the reference files
+```
+git clone https://github.com/ConesaLab/SQANTI3.git
+```
+
 Install SQANTI3
 ```
 conda deactivate
