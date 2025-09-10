@@ -15,10 +15,7 @@ The data provided by the Exeter Sequencing Services is typically already basecal
 * `barcode01`: Data corresponding to the barcodes unique to the sample. There are 24 folders referring to the 24 barcodes (barcode01, barcode02, barcode03...barcode24). If multiplexing was not performed (i.e. only one sample per flow cell), there will be no barcodes folders.
 * `fastq.gz`: Basecalled FASTQ file.
 
-Specify the full path of the common parent directory of basecalled FASTQ files for each flow cell in the [configuration file](#Configuration-file). For example: 
-```
-export DEMULTIPLEX_DIR=(<full_path>/0_raw/)
-```
+Make note of the full path of the common parent directory of basecalled FASTQ files for each flow cell, as they will be needed in the [configuration file](#Configuration-file). 
 
 >[!Important]
 > The current pipeline is developed for basecalled FASTQ data as input. If your sequencing data is in Pod5 format (i.e. not been basecalled), please [basecall](https://github.com/nanoporetech/dorado) before proceeding! 
