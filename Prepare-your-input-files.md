@@ -76,12 +76,14 @@ avoid confusion in the sample datasheet.
 
 This datasheet is essential for projects where multiple samples have been sequenced in either 1 or multiple flow cells, and as such multiple barcodes are used. As shown in the above tree diagrams, data is generated even for barcodes that may not have been used in the experiment. It is therefore imperative to only process sequencing data corresponding to the barcodes used. 
 
-Please create this as a CSV file and save it to a location accessible on the Linux machine. 
-Set `BARCODE_CONFIG` to the full path of the saved file in the [configuration file](#Configuration-file). 
+Create an `inputs` folder within your project and save the csv there:
 ```
-BARCODE_CONFIG=${SCRIPT_ROOT}/config/barcode.csv
-export ALL_SAMPLES_NAMES=($(awk -F "\"*,\"*" '{print $1}' ${BARCODE_CONFIG})) # no need to update
+cd <Path to project directory>
+mkdir inputs
 ```
+
+Once the file is saved there, `ls inputs` should return `barcode.csv` (as well as anything else in the file).
+
 
 ### Multiple samples, 1 or more flow cells 
 The [CSV](https://github.com/SziKayLeung/LRPipeline/blob/dev_ont/ont_cDNA/config/barcode_mulipleFlowCells.csv) file needs to have three columns: 
