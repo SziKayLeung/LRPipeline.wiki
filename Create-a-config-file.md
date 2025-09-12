@@ -19,7 +19,7 @@ Optional analysis post _SQANTI_
 
 - `export SCRIPT_ROOT`: path to the LRPipeline GitHub repository scripts (see [here](https://github.com/SziKayLeung/LRPipeline/wiki/Installation-and-dependencies) for more information) 
 - `export WKD_ROOT`: path to the root directory for output files generated from this pipeline
-- `export META_ROOT`: path to the directory where the sample datasheet is uploaded (see [here](https://github.com/SziKayLeung/LRPipeline/wiki/input) for more information) 
+- `export META_ROOT`: path to the directory where the sample datasheet is uploaded (see [here](https://github.com/SziKayLeung/LRPipeline/wiki/Prepare-your-input-files) for more information) 
 - `export LOGEN_ROOT`: path to the LOGen GitHub repository scripts (see [here](https://github.com/SziKayLeung/LRPipeline/wiki/Installation-and-dependencies) for more information) 
 
 ```
@@ -66,7 +66,7 @@ If multiplexing is performed (i.e. `export MULTIPEXING=TRUE`), specify the below
 
 -  `export DEMULTIPEX=<TRUE><FALSE>` to specify whether demultiplexing is required. Basecalled output directly from MinKNOW is typically already demultiplexed if using standard ONT barcodes and would therefore not require demultiplexing (`export DEMULTIPEX = FALSE`). See [here](https://github.com/SziKayLeung/LRPipeline/wiki/Prepare-your-input-files) for more details. 
 
--  `export DEMULTIPLEX_DIR`: paths of the common parent directory of basecalled FASTQ files for each flow cell if `DEMULTIPLEX=TRUE`. The subfolders (e.g., Batch1, Batch2) should be placed inside this common parent directory. Please see [here](https://github.com/SziKayLeung/LRPipeline/wiki/input) for more information.
+-  `export DEMULTIPLEX_DIR`: paths of the common parent directory of basecalled FASTQ files for each flow cell if `DEMULTIPLEX=TRUE`. The subfolders (e.g., Batch1, Batch2) should be placed inside this common parent directory. Please see [here](https://github.com/SziKayLeung/LRPipeline/wiki/Prepare-your-input-files) for more information.
 
 - `export DEMULTIPLEX_SOFTWARE=<Porechop><Pychopper>`
 
