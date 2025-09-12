@@ -1,12 +1,14 @@
 To run the bioinformatics pipeline, a config file of the file paths and parameters are required:
 * [Root directories](#Root-Directories)
 * [Input](#Input)
-* [Multiplexing](#Multiplexing)
+* [Multiplex vs Singleplex](#Multiplex-vs-Singleplex)
+  * [Multiplex](#Multiplex)
+  * [Singleplex](#Singleplex)
 * [References](#References)
 * [Software](#Software)
 * [Parameters](#Parameters)
 
-Optional parameters for post _SQANTI_ analysis
+Optional analysis post _SQANTI_ 
 * [Additional filtering](#Additional-filtering)
 * [CPAT](#CPAT)
 
@@ -20,14 +22,12 @@ Optional parameters for post _SQANTI_ analysis
 - `export META_ROOT`: path to the directory where the sample datasheet is uploaded (see [here](https://github.com/SziKayLeung/LRPipeline/wiki/input) for more information) 
 - `export LOGEN_ROOT`: path to the LOGen GitHub repository scripts (see [here](https://github.com/SziKayLeung/LRPipeline/wiki/Installation-and-dependencies) for more information) 
 
->[!Warning]
-> Ensure the WKD_ROOT path exists! 
-
 ```
-export SCRIPT_ROOT=/lustre/projects/Research_Project-MRC148213/lsl693/scripts/LRPipeline/ont_cDNA
-export WKD_ROOT=/lustre/projects/Research_Project-MRC148213/lsl693/AD_BDR/D_ONT
-export META_ROOT=/lustre/projects/Research_Project-MRC148213/lsl693/AD_BDR/0_metadata/B_ONT
-export LOGEN_ROOT=/lustre/projects/Research_Project-MRC148213/lsl693/scripts/LOGen
+# example from downloading vignette whole transcriptome, 1 sample 1 flow cell
+export SCRIPT_ROOT=<full_path>/LRPipeline/ont_cDNA
+export WKD_ROOT=<vignette_downloaded_full_path>/Whole_Transcriptome/1_sample_1_flowcell/output
+export META_ROOT=<vignette_downloaded_full_path>/Whole_Transcriptome/1_sample_1_flowcell/input/metadata
+export LOGEN_ROOT=full_path>/LOGen
 ```
 
 <br>
@@ -35,52 +35,69 @@ export LOGEN_ROOT=/lustre/projects/Research_Project-MRC148213/lsl693/scripts/LOG
 ## Input
 
 - `export NAME`: output project name 
+- `export SAMPLESHEET`: path of the uploaded sample datasheet. Please see [here](https://github.com/SziKayLeung/LRPipeline/wiki/input) for more information. 
 - `export numBatches`: number of flow cells used
 - `export numSamples`: number of samples sequenced across all flow cells 
 
 ```
-export NAME=APPKIB1 
-export numBatches=6
-export numSamples=42
+export NAME=mousePilot
+export SAMPLESHEET=${META_ROOT}/vignette_samplesheet.csv
+export numBatches=1
+export numSamples=1
 ```
 
-## Multiplexing
+<br>
+
+## Multiplex vs Singleplex
 
 -  `export MULTIPEXING=<TRUE><FALSE>` to specify whether multiplexing was performed
     - `TRUE` if more than one sample was sequenced on one flow cell
     - `FALSE` if only one sample sequenced on one flow cell 
 
--  `export DEMULTIPEX=<TRUE><FALSE>` to specify whether de-multiplexing is required [Default = FALSE]
+- `export MERGE_FASTQ=<TRUE><FALSE>` to specify whether to merge the fastq files in the input folders. Basecalled output directly from MinKNOW is typically not merged (i.e. multiple fastq files for each sample) and would therefore needing merging (`MERGE_FASTQ = TRUE`). See [here](https://github.com/SziKayLeung/LRPipeline/wiki/Prepare-your-input-files) for more details. 
+  - `FALSE`: FASTQ files are basecalled and merged for each sample
+  - `TRUE`: FASTQ files are not merged for each sample 
+
+> [!Tip]
+> For more details on setting the correct combinations and which arguments are required, please see [Experimental-design:-singleplex-multiplex](https://github.com/SziKayLeung/LRPipeline/wiki/Experimental-design:-singleplex-multiplex).
+
+### Multiplex
+If multiplexing is performed** (i.e. `export MULTIPEXING=TRUE`), specify the below variables: 
+
+-  `export DEMULTIPEX=<TRUE><FALSE>` to specify whether demultiplexing is required. Basecalled output directly from MinKNOW is typically already demultiplexed if using standard ONT barcodes and would therefore not require demultiplexing (`export DEMULTIPEX = FALSE`). See [here](https://github.com/SziKayLeung/LRPipeline/wiki/Prepare-your-input-files) for more details. 
 
 -  `export DEMULTIPLEX_DIR`: paths of the common parent directory of basecalled FASTQ files for each flow cell if `DEMULTIPLEX=TRUE`. The subfolders (e.g., Batch1, Batch2) should be placed inside this common parent directory. Please see [here](https://github.com/SziKayLeung/LRPipeline/wiki/input) for more information.
 
--  `export RAW_ROOT_DIR`: path of basecalled FASTQ files for each flow cell if `DEMULTIPLEX=FALSE`
+- `export DEMULTIPLEX_SOFTWARE=<Porechop><Pychopper>`
 
-- `export SEQUENCING=<targeted><whole>` to specify which tool to use for de-multiplexing if `DEMULTIPEX=TRUE`
+- `export SEQUENCING=<targeted><whole>` to specify which tool to use for de-multiplexing 
   - `targeted`: a panel genes were enriched for sequencing, run *porechop*
   - `whole`: whole transcriptome profiling, run *pychopper*  
 
-- `export DEMULTIPLEX_SOFTWARE=<Porechop><Pychopper>`
-
-- `export MERGE_FASTQ=<TRUE><FALSE>` to specify whether to merge the fastq files in the demultiplexed folders
-  - `TRUE`: generates `/1b_demultiplex_merged/<sample>_merged.fasta`
-
-- `export BARCODE_CONFIG`: path of the uploaded sample datasheet. Please see [here](https://github.com/SziKayLeung/LRPipeline/wiki/input) for more information. 
-
-Below is the typical configuration for a project where whole transcriptome sequencing was performed with where multiple samples were sequenced across multiple flow cells, and the demultiplexing has already been performed.  
+Below is the typical configuration for a project where whole transcriptome sequencing was performed where multiple samples were sequenced across 1 flow cell, and the demultiplexing has already been performed.  
 
 ```
-export SEQUENCING=whole
+# example from downloading vignette whole transcriptome, multiple sample 1 flow cell
 export MULTIPLEXING=TRUE
 export DEMULTIPLEX=FALSE
-export DEMULTIPLEX_DIR=(/lustre/projects/Research_Project-MRC190311/longReadSeq/ONTRNA/Mouse/APPKI/0_raw/)
-export MERGE_FASTQ=TRUE
+export DEMULTIPLEX_DIR=(<vignette_downloaded_full_path>/Whole_Transcriptome/multiple_sample_1_flowcell/input/data) 
 export DEMULTIPLEX_SOFTWARE=Pychopper
-BARCODE_CONFIG=${SCRIPT_ROOT}/config/barcode.csv
-export ALL_SAMPLES_NAMES=($(awk -F "\"*,\"*" '{print $1}' ${BARCODE_CONFIG})) # no need to update
+export SEQUENCING=whole
+export MERGE_FASTQ=TRUE
 ```
 
-For more details on setting the correct combinations and which arguments are required, please see [Experimental-design:-singleplex-multiplex](https://github.com/SziKayLeung/LRPipeline/wiki/Experimental-design:-singleplex-multiplex).
+### Singleplex
+
+If singleplexing is performed (i.e. `export MULTIPEXING=FALSE`), specify the below variable: 
+
+-  `export RAW_ROOT_DIR`: path of basecalled FASTQ files for each flow cell 
+
+```
+# example from downloading vignette whole transcriptome, 1 sample 1 flow cell
+export MULTIPLEXING=FALSE
+export RAW_ROOT_DIR=(<vignette_downloaded_full_path>/Whole_Transcriptome/1_sample_1_flowcell/input/data/mouse_pilot/fastq_pass) 
+export MERGE_FASTQ=TRUE
+```
 
 <br>
 
@@ -118,39 +135,24 @@ gunzip mm39.fa.gz
 - `export GENOME_GTF`: path to the reference gtf for alignment 
 - `export GENOME_FASTA`: path to the reference fasta for alignment
 
-
-<br>
-
 ```
 ## Reference data filepaths
-export GENOME_FASTA=/lustre/projects/Research_Project-MRC148213/lsl693/references/human/hg38.fa
-export GENOME_GTF=/lustre/projects/Research_Project-MRC148213/lsl693/references/annotation/gencode.v48.annotation.gtf
+export GENOME_FASTA=<vignette_downloaded_full_path>/References/Genome/mouse/mm10.fa
+export GENOME_GTF=<vignette_downloaded_full_path>/References/Genome/mouse/gencode.vM22.annotation.gtf
 ```
-
 
 <br>
 
 ## Software 
 
-Path to other third-party tools 
-
-<br>
+Full path to other third-party tools. See [here](https://github.com/SziKayLeung/LRPipeline/wiki/Installation-and-dependencies) for more details on installation and dependencies.
 
 ```
-# Path to software root directory
-export SOFTDIR=/lustre/projects/Research_Project-MRC148213/lsl693/software
-
-# Porechop
-export PORECHOP=${SOFTDIR}/Porechop/porechop-runner.py
-
 # TranscriptClean
-export TCLEAN=${SOFTDIR}/TranscriptClean/TranscriptClean.py
+export TRANSCRIPTCLEAN_DIR=<full_path>/TranscriptClean
 
 # SQANTI
-export SQANTI3_DIR=${SOFTDIR}/SQANTI3
-export SQANTI_JSON=/lustre/projects/Research_Project-MRC190311/scripts/sequencing/longReadseq/SQANTI3-5.1/SQANTI3-5.1/utilities/filter/filter_adapted.json
-CAGE_PEAK=$SQANTI3_DIR/data/ref_TSS_annotation/human.refTSS_v3.1.hg38.bed
-POLYA=$SQANTI3_DIR/data/polyA_motifs/mouse_and_human.polyA_motif.txt
+export SQANTI3_DIR=<<full_path>/SQANTI3
 ```
 
 <br>
@@ -220,6 +222,6 @@ Download the [pre-built CPAT hexamer tables and logit regression model](https://
 - `export LOGITMODEL`: path to logit regression model
 
 ```
-export HEXAMER=/lustre/projects/Research_Project-MRC148213/lsl693/references/CPAT/Human_Hexamer.tsv
-export LOGITMODEL=/lustre/projects/Research_Project-MRC148213/lsl693/references/CPAT/Human_logitModel.RData
+export HEXAMER=<vignette_downloaded_full_path>/References/CPAT/Human_Hexamer.tsv
+export LOGITMODEL=<vignette_downloaded_full_path>/References/CPAT/Human_logitModel.RData
 ```
