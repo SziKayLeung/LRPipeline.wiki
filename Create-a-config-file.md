@@ -35,7 +35,7 @@ export LOGEN_ROOT=full_path>/LOGen
 ## Input
 
 - `export NAME`: output project name 
-- `export SAMPLESHEET`: path of the uploaded sample datasheet. Please see [here](https://github.com/SziKayLeung/LRPipeline/wiki/input) for more information. 
+- `export SAMPLESHEET`: path of the uploaded sample datasheet. Please see [here](https://github.com/SziKayLeung/LRPipeline/wiki/Prepare-your-input-files) for more information. 
 - `export numBatches`: number of flow cells used
 - `export numSamples`: number of samples sequenced across all flow cells 
 
@@ -62,7 +62,7 @@ export numSamples=1
 > For more details on setting the correct combinations and which arguments are required, please see [Experimental-design:-singleplex-multiplex](https://github.com/SziKayLeung/LRPipeline/wiki/Experimental-design:-singleplex-multiplex).
 
 ### Multiplex
-If multiplexing is performed** (i.e. `export MULTIPEXING=TRUE`), specify the below variables: 
+If multiplexing is performed (i.e. `export MULTIPEXING=TRUE`), specify the below variables: 
 
 -  `export DEMULTIPEX=<TRUE><FALSE>` to specify whether demultiplexing is required. Basecalled output directly from MinKNOW is typically already demultiplexed if using standard ONT barcodes and would therefore not require demultiplexing (`export DEMULTIPEX = FALSE`). See [here](https://github.com/SziKayLeung/LRPipeline/wiki/Prepare-your-input-files) for more details. 
 
