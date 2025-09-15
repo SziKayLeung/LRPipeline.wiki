@@ -71,7 +71,7 @@ avoid confusion in the sample datasheet.
 
 ## Sample datasheet
 
-This datasheet is essential for projects where multiple samples have been sequenced in either 1 or multiple flow cells, and as such multiple barcodes are used. As shown in the above tree diagrams, data is generated even for barcodes that may not have been used in the experiment. It is therefore imperative to only process sequencing data corresponding to the barcodes used. 
+This datasheet is essential to document which samples have been processed. It is particularly important in projects where multiple samples have been sequenced in either 1 or multiple flow cells, and as such multiple barcodes are used. As shown in the above tree diagrams, data is generated even for barcodes that may not have been used in the experiment. It is therefore imperative to only process sequencing data corresponding to the barcodes used. 
 
 Create an `inputs` folder within your project and save the csv there:
 ```
@@ -79,11 +79,19 @@ cd <Path to project directory>
 mkdir inputs
 ```
 
-Once the file is saved there, `ls inputs` should return `barcode.csv` (as well as anything else in the file).
+Once the file is saved there, `ls inputs` should return `samplesheet.csv` (as well as anything else in the file).
 
+### 1 sample per flow cell 
+The [sample datasheet](https://github.com/SziKayLeung/LRPipeline/blob/dev_ont/ont_cDNA/input/samplesheet/1_sample_multiple_flowcell_samplesheet.csv) is used to specify the names of the samples sequenced in each flow cell with each row corresponding to one sample. The names will be used as prefix for all downstream output files, including the abundance column in the SQANTI output classification file. 
 
-### Multiple samples, 1 or more flow cells 
-The [CSV](https://github.com/SziKayLeung/LRPipeline/blob/dev_ont/ont_cDNA/config/barcode_mulipleFlowCells.csv) file needs to have three columns: 
+```
+# In this project, two samples were sequenced across two flow cells (1 sample per flow cell)
+mouse_pilot
+mouse_pilot2
+```
+
+### Multiple samples in 1 or more flow cells 
+The csv [sample datasheet](https://github.com/SziKayLeung/LRPipeline/blob/dev_ont/ont_cDNA/input/samplesheet/multiple_sample_multiple_flowcell_samplesheet.csv) file is important to specify which samples to process, and needs to have three columns: 
 1. 1st column lists the labelled flow cell and barcodes used, separated by an underscore. **The first part before the underscore must exactly match the names of the corresponding flow cell, and the second part after the underscore must exactly match the corresponding barcode folder.** Conceptually, the underscore represents the directory separator `/`, so `Batch1_barcode01` corresponds to the path `Batch1/barcode01`, as shown in the tree diagram above. 
 2. 2nd column refers to the corresponding sample ID for that barcode, which is used for labelling downstream files. 
 3. 3rd column refers to the labelled flow cell 
