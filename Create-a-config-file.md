@@ -12,6 +12,10 @@ Optional analysis post _SQANTI_
 * [Additional filtering](#Additional-filtering)
 * [CPAT](#CPAT)
 
+<br>
+
+> [!Note]
+> Please see [here](https://github.com/SziKayLeung/LRPipeline/tree/dev_ont/ont_cDNA/input/config) for full examples of the config files. Most of the parameters are the same with the key difference to specify if the samples were singleplex or multiplex and if run across 1 or multiple flow cells. 
 
 ***
 
