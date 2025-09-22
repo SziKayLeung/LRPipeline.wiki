@@ -19,99 +19,120 @@ Optional analysis post _SQANTI_
 
 ***
 
+## Create your config file
+Move into your wanted directory with ```cd <Path to project directory>```.
+
+Set your config name in the format <name>.yaml, ideally config.yaml but it is set as a variable to avoid overwriting other configs you may have. Then make the config:
+
+```
+CONFIG_FILE=<name>.yaml
+touch $CONFIG_FILE
+echo 'export PROJECT_DIR=<Path to project directory>' >> $CONFIG_FILE
+```
+
 ## Root Directories
 
-- `export SCRIPT_ROOT`: path to the LRPipeline GitHub repository scripts (see [here](https://github.com/SziKayLeung/LRPipeline/wiki/Installation-and-dependencies) for more information) 
+- `export SCRIPT_ROOT`: path to the LRPipeline GitHub repository scripts (specifically, the ont_cDNA files) (see [here](https://github.com/SziKayLeung/LRPipeline/wiki/Installation-and-dependencies) for more information) 
 - `export WKD_ROOT`: path to the root directory for output files generated from this pipeline
 - `export META_ROOT`: path to the directory where the sample datasheet is uploaded (see [here](https://github.com/SziKayLeung/LRPipeline/wiki/Prepare-your-input-files) for more information) 
 - `export LOGEN_ROOT`: path to the LOGen GitHub repository scripts (see [here](https://github.com/SziKayLeung/LRPipeline/wiki/Installation-and-dependencies) for more information) 
 
+### Set up an output folder
+```mkdir outputs```
+
 ```
-# example from downloading vignette whole transcriptome, 1 sample 1 flow cell
-export SCRIPT_ROOT=<full_path>/LRPipeline/ont_cDNA
-export WKD_ROOT=<vignette_downloaded_full_path>/Whole_Transcriptome/1_sample_1_flowcell/output
-export META_ROOT=<vignette_downloaded_full_path>/Whole_Transcriptome/1_sample_1_flowcell/input/metadata
-export LOGEN_ROOT=full_path>/LOGen
+echo 'export SCRIPT_ROOT=${PROJECT_DIR}/LRPipeline/ont_cDNA
+export WKD_ROOT=${PROJECT_DIR}/outputs
+export META_ROOT=${PROJECT_DIR}/inputs
+export LOGEN_ROOT=${PROJECT_DIR}/LOGen' >> $CONFIG_FILE
 ```
 
 <br>
  
-## Input
 
-- `export NAME`: output project name 
-- `export SAMPLESHEET`: path of the uploaded sample datasheet. Please see [here](https://github.com/SziKayLeung/LRPipeline/wiki/Prepare-your-input-files) for more information. 
-- `export numBatches`: number of flow cells used
-- `export numSamples`: number of samples sequenced across all flow cells 
+## Experiment inputs
+
+- `NAME`: output project name 
+- `SAMPLESHEET`: path of the uploaded sample datasheet. Please see [here](https://github.com/SziKayLeung/LRPipeline/wiki/Prepare-your-input-files) for more information. 
+- `numBatches`: number of flow cells used
+- `numSamples`: number of samples sequenced across all flow cells 
 
 ```
-export NAME=mousePilot
+echo 'export NAME=<Project name>
 export SAMPLESHEET=${META_ROOT}/vignette_samplesheet.csv
-export numBatches=1
-export numSamples=1
+export numBatches=<Number of batches>
+export numSamples=<Number of samples>' >> $CONFIG_FILE
 ```
+
 
 <br>
 
-## Multiplex vs Singleplex
 
--  `export MULTIPEXING=<TRUE><FALSE>` to specify whether multiplexing was performed
-    - `TRUE` if more than one sample was sequenced on one flow cell
-    - `FALSE` if only one sample sequenced on one flow cell 
+## Multiplexing settings
+Sequencing data from a single flow cell can either come from one sample (not multiplexed) or multiple samples (multiplexed). You will need to state the type of experiment that has been done in your config, as different software is used in each scenario.
 
-- `export MERGE_FASTQ=<TRUE><FALSE>` to specify whether to merge the fastq files in the input folders. Basecalled output directly from MinKNOW is typically not merged (i.e. multiple fastq files for each sample) and would therefore needing merging (`MERGE_FASTQ = TRUE`). See [here](https://github.com/SziKayLeung/LRPipeline/wiki/Prepare-your-input-files) for more details. 
-  - `FALSE`: FASTQ files are basecalled and merged for each sample
-  - `TRUE`: FASTQ files are not merged for each sample 
+<br>
+<p align="center">
+<img src="https://github.com/user-attachments/assets/42b53968-53d2-491d-bf68-f325af4c5103" width="950" height="550">
+</p>
 
-> [!Tip]
-> For more details on setting the correct combinations and which arguments are required, please see [Experimental-design:-singleplex-multiplex](https://github.com/SziKayLeung/LRPipeline/wiki/Experimental-design:-singleplex-multiplex).
 
-### Multiplex
-If multiplexing is performed (i.e. `export MULTIPEXING=TRUE`), specify the below variables: 
-
--  `export DEMULTIPEX=<TRUE><FALSE>` to specify whether demultiplexing is required. Basecalled output directly from MinKNOW is typically already demultiplexed if using standard ONT barcodes and would therefore not require demultiplexing (`export DEMULTIPEX = FALSE`). See [here](https://github.com/SziKayLeung/LRPipeline/wiki/Prepare-your-input-files) for more details. 
-
--  `export DEMULTIPLEX_DIR`: paths of the common parent directory of basecalled FASTQ files for each flow cell if `DEMULTIPLEX=TRUE`. The subfolders (e.g., Batch1, Batch2) should be placed inside this common parent directory. Please see [here](https://github.com/SziKayLeung/LRPipeline/wiki/Prepare-your-input-files) for more information.
-
-- `export DEMULTIPLEX_SOFTWARE=<Porechop><Pychopper>`
-
-- `export SEQUENCING=<targeted><whole>` to specify which tool to use for de-multiplexing 
-  - `targeted`: a panel genes were enriched for sequencing, run *porechop*
-  - `whole`: whole transcriptome profiling, run *pychopper*  
-
-Below is the typical configuration for a project where whole transcriptome sequencing was performed where multiple samples were sequenced across 1 flow cell, and the demultiplexing has already been performed.  
+### Singleplex (one sample per flow cell)
 
 ```
-# example from downloading vignette whole transcriptome, multiple sample 1 flow cell
-export MULTIPLEXING=TRUE
-export DEMULTIPLEX=FALSE
-export DEMULTIPLEX_DIR=(<vignette_downloaded_full_path>/Whole_Transcriptome/multiple_sample_1_flowcell/input/data) 
-export DEMULTIPLEX_SOFTWARE=Pychopper
+echo 'export MULTIPLEXING=FALSE
+export MERGE_FASTQ=FALSE
 export SEQUENCING=whole
+export numSamples=1
+export RAW_DIR=<Path to raw data files>' >> $CONFIG_FILE
+```
+
+### Multiplex (multiple samples per flow cell)
+> [!Important] 
+> Always set `MULTIPLEXING=TRUE`. The `DEMULTIPLEX=TRUE/FALSE` is key whether to perform de-multiplexing (TRUE) or not (FALSE).
+
+#### Demultiplexed using minKNOW
+```
+echo 'export MULTIPLEXING=TRUE
+export DEMULTIPLEX=FALSE
+export DEMULTIPLEX_DIR=<Path to folder containing raw barcode files>
 export MERGE_FASTQ=TRUE
+export DEMULTIPLEX_SOFTWARE=Pychopper
+export SEQUENCING=whole' >> $CONFIG_FILE
 ```
+> [!Important] 
+> Define the path to the folder with the files already demultiplexed into the corresponding barcodes, otherwise the script will not run correctly.
 
-### Singleplex
-
-If singleplexing is performed (i.e. `export MULTIPEXING=FALSE`), specify the below variable: 
-
--  `export RAW_ROOT_DIR`: path of basecalled FASTQ files for each flow cell 
-
+#### Not demultiplexed using minKNOW: Whole Transcriptome dataset
 ```
-# example from downloading vignette whole transcriptome, 1 sample 1 flow cell
-export MULTIPLEXING=FALSE
-export RAW_ROOT_DIR=(<vignette_downloaded_full_path>/Whole_Transcriptome/1_sample_1_flowcell/input/data/mouse_pilot/fastq_pass) 
+echo 'export MULTIPLEXING=TRUE
+export DEMULTIPLEX=TRUE
 export MERGE_FASTQ=TRUE
+export DEMULTIPLEX_SOFTWARE=Pychopper
+export DEMULTIPLEX_DIR=<Path to folder containing raw barcode files>
+export SEQUENCING=whole' >> $CONFIG_FILE
 ```
+
+#### Not demultiplexed using minKNOW: Targeted dataset
+```
+echo 'export MULTIPLEXING=TRUE
+export DEMULTIPLEX=TRUE
+export MERGE_FASTQ=TRUE
+export DEMULTIPLEX_SOFTWARE=Porechop
+export DEMULTIPLEX_DIR=<Path to folder containing raw barcode files>
+export SEQUENCING=targeted' >> $CONFIG_FILE
+```
+> [!Warning] 
+> The difference between this combination and the others is setting `DEMULTIPLEX_SOFTWARE=Porechop` and `SEQUENCING=targeted`.
+
+For more details on setting the correct combinations and which arguments are required, please see [Experimental-design:-singleplex-multiplex](https://github.com/SziKayLeung/LRPipeline/wiki/Experimental-design:-singleplex-multiplex).
 
 <br>
+## Reference files
 
+If you do not already have them, download the reference GTF file from [GENCODE](https://www.gencodegenes.org/) and the reference FASTA file from [UCSC](https://hgdownload.soe.ucsc.edu/downloads.html). Specify the downloaded paths in the config. 
 
-## References
-
-Download the reference GTF file from [GENCODE](https://www.gencodegenes.org/) and the reference FASTA file from [UCSC](https://hgdownload.soe.ucsc.edu/downloads.html). Specify the downloaded paths in the config. 
-
-<details>
-<summary>Download reference files for human and mouse</summary>
+### Download reference files for human and mouse:
 
 Human reference files (GRCh38/hg38)
 ```
@@ -134,37 +155,47 @@ gunzip gencode.vM37.annotation.gtf.gz
 wget https://hgdownload.soe.ucsc.edu/goldenPath/mm39/bigZips/mm39.fa.gz
 gunzip mm39.fa.gz
 ``` 
-</details>
 
-- `export GENOME_GTF`: path to the reference gtf for alignment 
-- `export GENOME_FASTA`: path to the reference fasta for alignment
+- `GENOME_GTF`: path to the reference gtf for alignment 
+- `GENOME_FASTA`: path to the reference fasta for alignment
+
+### Reference data filepaths
 
 ```
-## Reference data filepaths
-export GENOME_FASTA=<vignette_downloaded_full_path>/References/Genome/mouse/mm10.fa
-export GENOME_GTF=<vignette_downloaded_full_path>/References/Genome/mouse/gencode.vM22.annotation.gtf
+echo 'export GENOME_FASTA=<Path to references>/hg38.fa
+export GENOME_GTF=<Path to references>/gencode.v48.annotation.gtf' >> $CONFIG_FILE
 ```
 
-<br>
 
 ## Software 
 
-Full path to other third-party tools. See [here](https://github.com/SziKayLeung/LRPipeline/wiki/Installation-and-dependencies) for more details on installation and dependencies.
+Path to other third-party tools
+
+<br>
 
 ```
-# TranscriptClean
-export TRANSCRIPTCLEAN_DIR=<full_path>/TranscriptClean
+echo '# Path to software root directory
+export SOFTDIR=<Path to software directory>
 
+# Porechop
+export PORECHOP=${SCRIPT_ROOT}/utils/porechop-runner.py
+
+# TranscriptClean
+export TCLEAN=${SOFTDIR}/TranscriptClean/TranscriptClean.py
 # SQANTI
-export SQANTI3_DIR=<<full_path>/SQANTI3
+export SQANTI3_DIR=${SOFTDIR}/SQANTI3
+export SQANTI_JSON=${SCRIPT_ROOT}/utils/filter_adapted.json
+CAGE_PEAK=$SQANTI3_DIR/data/ref_TSS_annotation/human.refTSS_v3.1.hg38.bed
+POLYA=${SCRIPT_ROOT}/utils/mouse_and_human.polyA_motif.txt' >> $CONFIG_FILE
 ```
 
 <br>
+
 
 ## Parameters
 
 - ONT library kit
-  - `export ONTKit=LSK114`: ONT library kit used for library preparation (needed for pychopper) [options: PCS109,PCS110,PCS111,PCS114,LSK114,PCB111,PCB114]
+  - `ONTKit=LSK114`: ONT library kit used for library preparation (needed for pychopper) [options: PCS109,PCS110,PCS111,PCS114,LSK114,PCB111,PCB114]
 
 - Iso-Seq collapse threshold: parameters for setting the distance for collapsing. See [here](https://isoseq.how/classification/isoseq-collapse.html) for more details. Note, the default parameters (given below) would be used if not specified in the config file 
   - `minalnidentity=0.95`: minimum alignment identity of the transcript to the reference transcript for it to be retained for collapsing
@@ -175,12 +206,12 @@ export SQANTI3_DIR=<<full_path>/SQANTI3
 
 
 ```
-ONTKit=LSK114
-minalnidentity=0.95
-minalncoverage=0.85
-maxfuzzyjunction=0
-max5pdiff=100
-max3pdiff=200
+echo 'export ONTKit=LSK114
+export minalnidentity=0.95
+export minalncoverage=0.85
+export maxfuzzyjunction=0
+export max5pdiff=100
+export max3pdiff=200' >> $CONFIG_FILE
 ```
 
 
@@ -193,26 +224,26 @@ max3pdiff=200
 - `export nsamples`: minimum number of samples detected for isoform to be retained 
 
 **by monoexonic isoforms**
-- `export monoexonic=<0,1,2>`: level of filtering of monoexonic isoforms
+- `monoexonic=<0,1,2>`: level of filtering of monoexonic isoforms
   - `0`: no filtering of mono-exonic isoforms, keep all monoexonic isoforms (default)
   - `1`: filtering of mono-exonic isoforms that are classified as intergenic, genic intron, genic genomic
   - `2`: filtering of all mono-exonic isoforms except those classified as FSM
 
 **by specific genes**
-- `export tgenesFile=<NA/tsv_file>`: keeping isoforms annotated to specific genes
+- `tgenesFile=<NA/tsv_file>`: keeping isoforms annotated to specific genes
   - `NA`: if not filtering by specific genes
   - `tsv_file`: path of tsv file listing gene names (i.e APP), no header
 
 ```
-# filtering expression (keep all isoforms with minimum 2 reads across any 2 samples)
+echo '# filtering expression (keep all isoforms with minimum 2 reads across any 2 samples)
 export nreads=2
 export nsamples=2
 
 # monoexonic filtering (iltering of mono-exonic isoforms that are classified as intergenic, genic intron, genic genomic)
-monoexonic=1
+export monoexonic=1
 
 # target genes for additional filtering (none)
-tgenesFile=NA
+export tgenesFile=NA' >> $CONFIG_FILE
 ```
 
 ## CPAT
@@ -222,10 +253,10 @@ Download the [pre-built CPAT hexamer tables and logit regression model](https://
 > [!Important]
 > Make sure to specify the hexamer table and model to the correct species of interest.
 
-- `export HEXAMER`: path to downloaded pre-built hexamer table
-- `export LOGITMODEL`: path to logit regression model
+- `HEXAMER`: path to downloaded pre-built hexamer table
+- `LOGITMODEL`: path to logit regression model
 
 ```
-export HEXAMER=<vignette_downloaded_full_path>/References/CPAT/Human_Hexamer.tsv
-export LOGITMODEL=<vignette_downloaded_full_path>/References/CPAT/Human_logitModel.RData
+echo 'export HEXAMER=/lustre/projects/Research_Project-MRC148213/lsl693/references/CPAT/Human_Hexamer.tsv
+export LOGITMODEL=/lustre/projects/Research_Project-MRC148213/lsl693/references/CPAT/Human_logitModel.RData' >> $CONFIG_FILE
 ```
