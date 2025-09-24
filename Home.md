@@ -12,3 +12,4 @@ Please see the below main pages:
      * [Experimental design: singleplex multiplex](https://github.com/SziKayLeung/LRPipeline/wiki/Experimental-design:-singleplex-multiplex)
      * [ERCC](https://github.com/SziKayLeung/LRPipeline/wiki/ERCC)
 4. [Output](https://github.com/SziKayLeung/LRPipeline/wiki/Output)
+5. [Vignettes](https://github.com/SziKayLeung/LRPipeline/wiki/Vignettes)
