@@ -12,8 +12,9 @@ Each set of analysis contains an input folder with the files (basecalled FASTQ, 
 ### How to run vignettes
 To run the vignettes:
 1. Download respective datasets/analyses onto ISCA using the links above
-2. Change the config file within the input folder with the corresponding paths 
-3. Copy the below commands to run the individual vignette  
+2. Download the [references](https://sme.uds.exeter.ac.uk/folders/8be265d4ebe2b278b684169e0f11ef45) for the datasets  
+3. Change the config file within the input folder with the corresponding paths 
+4. Copy the below commands to run the individual vignette  
 
 ```
 SCRIPT_ROOT=<full_directory_path>/LRPipeline/ont_cDNA
