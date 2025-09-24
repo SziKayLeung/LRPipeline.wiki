@@ -8,3 +8,4 @@ Wiki Index
 * [Experimental design: singleplex multiplex](https://github.com/SziKayLeung/LRPipeline/wiki/Experimental-design:-singleplex-multiplex)
 * [ERCC](https://github.com/SziKayLeung/LRPipeline/wiki/ERCC)
 * [Output](https://github.com/SziKayLeung/LRPipeline/wiki/Output)
+* [Vignettes](https://github.com/SziKayLeung/LRPipeline/wiki/Vignettes)
